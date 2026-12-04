@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Egypt Cruise Trips — Admin Dashboard (Demo)</title>
+    <link rel="stylesheet" href="css/style.css" />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
+    />
+  </head>
+  <body>
+    <aside class="sidebar">
+      <div class="brand">
+        <i class="fa-solid fa-ship"></i>
+        <div>
+          <strong>Egypt Cruise Trips</strong>
+          <span>Admin Panel</span>
+        </div>
+      </div>
+      <nav>
+        <button class="nav-item active" data-view="overview">
+          <i class="fa-solid fa-gauge-high"></i> Overview
+        </button>
+        <button class="nav-item" data-view="cruises">
+          <i class="fa-solid fa-ship"></i> Cruises
+        </button>
+        <button class="nav-item" data-view="bookings">
+          <i class="fa-solid fa-envelope-open-text"></i> Inquiries
+          <span class="badge" id="new-count">0</span>
+        </button>
+        <button class="nav-item" data-view="offers">
+          <i class="fa-solid fa-tag"></i> Offers
+        </button>
+      </nav>
+      <p class="demo-note">Demo dashboard — sample data only, nothing here is real.</p>
+    </aside>
+
+    <main class="content">
+      <!-- ===== Overview ===== -->
+      <section class="view active" id="view-overview">
+        <h1>Overview</h1>
+        <div class="stats">
+          <div class="stat-card">
+            <i class="fa-solid fa-ship"></i>
+            <div><strong id="stat-cruises">0</strong><span>Active cruises</span></div>
+          </div>
+          <div class="stat-card">
+            <i class="fa-solid fa-envelope"></i>
+            <div><strong id="stat-new">0</strong><span>New inquiries</span></div>
+          </div>
+          <div class="stat-card">
+            <i class="fa-solid fa-circle-check"></i>
+            <div><strong id="stat-confirmed">0</strong><span>Confirmed bookings</span></div>
+          </div>
+          <div class="stat-card">
+            <i class="fa-solid fa-dollar-sign"></i>
+            <div><strong>$48,250</strong><span>Revenue (demo)</span></div>
+          </div>
+        </div>
+
+        <div class="panel">
+          <h2>Bookings per month</h2>
+          <div class="chart" id="chart"></div>
+        </div>
+
+        <div class="panel">
+          <h2>Latest inquiries</h2>
+          <table>
+            <thead>
+              <tr><th>Guest</th><th>Cruise</th><th>Travel date</th><th>People</th><th>Status</th></tr>
+            </thead>
+            <tbody id="latest-inquiries"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- ===== Cruises ===== -->
+      <section class="view" id="view-cruises">
+        <div class="view-head">
+          <h1>Cruises</h1>
+          <div class="head-actions">
+            <input type="search" id="cruise-search" placeholder="Search ships..." />
+            <button class="btn primary" id="add-cruise-btn">
+              <i class="fa-solid fa-plus"></i> Add Cruise
+            </button>
+          </div>
+        </div>
+        <div class="panel">
+          <table>
+            <thead>
+              <tr>
+                <th>Ship</th><th>Route</th><th>Nights</th><th>Category</th>
+                <th>Price from</th><th>Status</th><th>Actions</th>
+              </tr>
+            </thead>
+            <tbody id="cruises-body"></tbody>
+          </table>
+          <p class="empty-note" id="cruises-empty" hidden>No cruises match your search.</p>
+        </div>
+      </section>
+
+      <!-- ===== Inquiries ===== -->
+      <section class="view" id="view-bookings">
+        <h1>Inquiries</h1>
+        <div class="panel">
+          <table>
+            <thead>
+              <tr><th>Guest</th><th>Contact</th><th>Cruise</th><th>Travel date</th><th>People</th><th>Status</th></tr>
+            </thead>
+            <tbody id="bookings-body"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- ===== Offers ===== -->
+      <section class="view" id="view-offers">
+        <h1>Offers</h1>
+        <div class="offers" id="offers-list"></div>
+      </section>
+    </main>
+
+    <!-- ===== Cruise form modal ===== -->
+    <div class="modal-backdrop" id="modal" hidden>
+      <form class="modal" id="cruise-form">
+        <h2 id="modal-title">Add Cruise</h2>
+        <label>Ship name
+          <input type="text" id="c-name" required placeholder="e.g. Ms Luna Nile Cruise" />
+        </label>
+        <label>Route
+          <select id="c-route">
+            <option>Luxor – Aswan</option>
+            <option>Aswan – Luxor</option>
+            <option>Esna – Aswan</option>
+          </select>
+        </label>
+        <label>Nights
+          <select id="c-nights">
+            <option>3 or 4 Nights</option>
+            <option>4 Nights</option>
+            <option>3 Nights</option>
+            <option>7 Nights</option>
+          </select>
+        </label>
+        <label>Category
+          <select id="c-category">
+            <option>5-Star</option>
+            <option>Luxury</option>
+            <option>Deluxe</option>
+            <option>Dahabiya</option>
+          </select>
+        </label>
+        <label>Price from (USD)
+          <input type="number" id="c-price" min="0" required placeholder="450" />
+        </label>
+        <label>Status
+          <select id="c-status">
+            <option>Active</option>
+            <option>Hidden</option>
+          </select>
+        </label>
+        <div class="modal-actions">
+          <button type="button" class="btn" id="modal-cancel">Cancel</button>
+          <button type="submit" class="btn primary">Save Cruise</button>
+        </div>
+      </form>
+    </div>
+
+    <script src="js/app.js"></script>
+  </body>
+</html>
